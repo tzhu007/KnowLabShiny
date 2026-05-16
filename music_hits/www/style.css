@@ -1,0 +1,408 @@
+/* =========================================================
+   Music Hits - Critic Reviews
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+body {
+  background: #0d0d0d;
+  color: #f0f0f0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Hero ---- */
+.hero {
+  background: linear-gradient(135deg, #1a0533 0%, #0d1a33 50%, #001a1a 100%);
+  padding: 60px 20px 40px;
+  text-align: center;
+  border-bottom: 2px solid #ff3cac;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,60,172,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(0,200,255,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #ff3cac, #00c8ff, #ff3cac);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+  margin: 0 0 8px;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.hero .subtitle {
+  color: #aaa;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ---- Filter Bar ---- */
+.filter-bar {
+  background: #111;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.filter-bar label {
+  color: #aaa;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.filter-bar .shiny-input-container {
+  margin: 0;
+}
+
+.filter-bar select,
+.filter-bar .selectize-input {
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  border-radius: 6px;
+}
+
+/* ---- Main Grid ---- */
+.hits-grid {
+  max-width: 1300px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+}
+
+/* ---- Song Card ---- */
+.song-card {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.song-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  border-color: #ff3cac55;
+}
+
+.card-header-art {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.album-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+}
+
+.rank-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(0,0,0,0.75);
+  border: 2px solid #ff3cac;
+  color: #ff3cac;
+  font-weight: 900;
+  font-size: 1.1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.rank-badge.top3 {
+  background: rgba(255,60,172,0.25);
+  box-shadow: 0 0 14px rgba(255,60,172,0.6);
+}
+
+.weeks-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(0,0,0,0.7);
+  color: #aaa;
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.card-body {
+  padding: 18px 20px 14px;
+}
+
+.song-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.song-album {
+  color: #666;
+  font-size: 0.78rem;
+  font-style: italic;
+  margin: 0 0 10px;
+}
+
+.genre-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+
+/* Genre colours */
+.genre-Pop        { background: #ff3cac22; color: #ff3cac; border: 1px solid #ff3cac55; }
+.genre-Hip-Hop    { background: #ffb30022; color: #ffb300; border: 1px solid #ffb30055; }
+.genre-R-B        { background: #a855f722; color: #a855f7; border: 1px solid #a855f755; }
+.genre-Rock       { background: #ef444422; color: #ef4444; border: 1px solid #ef444455; }
+.genre-Indie      { background: #22c55e22; color: #22c55e; border: 1px solid #22c55e55; }
+.genre-Electronic { background: #00c8ff22; color: #00c8ff; border: 1px solid #00c8ff55; }
+.genre-Country    { background: #f9731622; color: #f97316; border: 1px solid #f9731655; }
+.genre-Folk       { background: #84cc1622; color: #84cc16; border: 1px solid #84cc1655; }
+
+/* ---- Critic Scores ---- */
+.scores-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.critic-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-width: 62px;
+  flex: 1;
+}
+
+.critic-name {
+  font-size: 0.62rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 3px;
+}
+
+.critic-score {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.score-high  { color: #22c55e; }
+.score-mid   { color: #eab308; }
+.score-low   { color: #ef4444; }
+
+.avg-score-bar {
+  margin-bottom: 14px;
+}
+
+.avg-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.avg-label span:last-child {
+  font-weight: 700;
+  color: #fff;
+}
+
+.bar-track {
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* ---- Reviews Accordion ---- */
+.reviews-toggle {
+  background: none;
+  border: 1px solid #2a2a2a;
+  color: #aaa;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.reviews-toggle:hover {
+  background: #1e1e1e;
+  color: #fff;
+  border-color: #444;
+}
+
+.review-item {
+  margin-top: 10px;
+  background: #111;
+  border-left: 3px solid;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+}
+
+.review-outlet {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+}
+
+.review-text {
+  font-size: 0.82rem;
+  color: #ccc;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Outlet accent colours */
+.outlet-Pitchfork    { border-color: #ff3cac; }
+.outlet-Pitchfork .review-outlet { color: #ff3cac; }
+.outlet-RollingStone { border-color: #e8c84a; }
+.outlet-RollingStone .review-outlet { color: #e8c84a; }
+.outlet-NME          { border-color: #00c8ff; }
+.outlet-NME .review-outlet { color: #00c8ff; }
+.outlet-AllMusic     { border-color: #a855f7; }
+.outlet-AllMusic .review-outlet { color: #a855f7; }
+
+/* ---- Footer ---- */
+.page-footer {
+  text-align: center;
+  padding: 30px;
+  color: #444;
+  font-size: 0.8rem;
+  border-top: 1px solid #1a1a1a;
+  margin-top: 40px;
+}
+
+/* ---- Stats Bar ---- */
+.stats-bar {
+  max-width: 1300px;
+  margin: 0 auto 0;
+  padding: 20px 20px 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px 24px;
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #ff3cac, #00c8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ---- Selectize overrides ---- */
+.selectize-control.single .selectize-input {
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.selectize-dropdown {
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+}
+.selectize-dropdown .option:hover,
+.selectize-dropdown .option.active {
+  background: #2a2a2a !important;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2rem; }
+  .hits-grid { grid-template-columns: 1fr; }
+}
